@@ -1,0 +1,30 @@
+[build]
+  publish = "public"
+
+# Admin panel (/v2/admin/) is served only to signed-in users with the "admin" role.
+# Everyone else is sent back to the app. The admin API checks the role too.
+[[redirects]]
+  from = "/v2/admin"
+  to = "/v2/admin/"
+  status = 301
+  force = true
+  conditions = { Role = ["admin"] }
+
+[[redirects]]
+  from = "/v2/admin/*"
+  to = "/v2/admin/:splat"
+  status = 200
+  force = true
+  conditions = { Role = ["admin"] }
+
+[[redirects]]
+  from = "/v2/admin"
+  to = "/v2/?admin=denied"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/v2/admin/*"
+  to = "/v2/?admin=denied"
+  status = 302
+  force = true
